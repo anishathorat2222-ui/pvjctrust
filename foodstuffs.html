@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Foodstuffs - Pratham Vijay Janseva Charitable Trust</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="src/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-50 font-sans selection:bg-emerald-200 selection:text-emerald-900">
+    <!-- Top Bar -->
+  <div
+    class="bg-slate-900 text-slate-200 py-2 px-4 sm:px-6 lg:px-8 text-xs sm:text-sm flex justify-between items-center relative z-50">
+    <div class="top-icon sm:flex items-center gap-6">
+      <a href="tel:+919136974979" class="flex items-center gap-2 hover:text-emerald-400 transition-colors"><i class="fa-solid fa-phone text-emerald-400"></i><span class="mobile-hide">+91 91369 74979</span></a>
+      <a href="mailto:pvjctrust@gmail.com" class="flex items-center gap-2 hover:text-emerald-400 transition-colors"><i class="fa-solid fa-envelope text-emerald-400"></i><span class="mobile-hide">pvjctrust@gmail.com</span></a>
+    </div>
+    <div class="flex items-center ml-auto gap-3">
+      <!-- <span class="hidden sm:inline font-medium text-slate-300">Translate:</span> -->
+      <div id="google_translate_element"></div>
+    </div>
+
+  </div>
+
+  <!-- Navbar -->
+  <nav id="navbar" class="w-full sticky top-0 z-50 transition-all duration-300 bg-white py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center">
+        <div class="flex-shrink-0 flex items-center">
+          <a href="index.html" class="flex items-center gap-2">
+            <!-- <i class="fa-solid fa-heart text-emerald-600 text-3xl"></i>
+            <span class="font-bold text-xl text-slate-800 hidden sm:block">Pratham Vijay Janseva</span>
+            <span class="font-bold text-xl text-slate-800 sm:hidden">PVJ Trust</span> -->
+            <img src="images/live/new-logo/live-logo.jpeg" class="h-16 w-auto object-contain" alt="Logo">
+          </a>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Home</a>
+          <a href="about.html" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">About Us</a>
+          <!-- Our Work Dropdown -->
+          <div class="relative group">
+            <a href="#"
+              class="text-slate-600 hover:text-emerald-600 font-medium transition-colors flex items-center gap-1">
+              Our Work
+              <i class="fa-solid fa-chevron-down text-sm"></i>
+            </a>
+
+            <!-- Dropdown Menu -->
+            <div
+              class="absolute left-0 mt-2 w-48 bg-white border border-slate-100 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+
+              <a href="education.html" class="block px-4 py-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-600">Education</a>
+
+              <a href="healthcare.html" class="block px-4 py-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-600">Healthcare</a>
+
+              <a href="environment.html" class="block px-4 py-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-600">Environment</a>
+
+              <a href="foodstuffs.html" class="block px-4 py-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-600">Foodstuffs</a>
+
+            </div>
+          </div>
+          <a href="gallery.html" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Gallery</a>
+          <a href="contact.html" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Contact</a>
+          <a href="donate.html"
+            class="bg-emerald-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-emerald-700 transition-colors shadow-sm">Donate
+            Now</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden flex items-center">
+          <button id="menu-btn" class="text-slate-600 hover:text-emerald-600 focus:outline-none">
+            <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
+            <i id="close-icon" class="fa-solid fa-xmark text-2xl hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 w-full shadow-lg">
+      <!-- <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-lg mt-2"> -->
+
+      <div class="mobile-nav px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="index.html"
+          class="mobile-link block px-3 py-2 text-base font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md">Home</a>
+        <a href="about.html"
+          class="mobile-link block px-3 py-2 text-base font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md">About
+          Us</a>
+        <div>
+          <button id="work-btn"
+            class="w-full flex justify-between items-center px-3 py-2 text-base font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md">
+            Our Work
+            <i id="work-icon" class="fa-solid fa-chevron-down text-sm transition-transform"></i>
+          </button>
+
+          <!-- Dropdown -->
+          <div id="work-menu" class="hidden pl-4 space-y-1">
+            <a href="education.html" class="block px-3 py-2 text-sm text-slate-600 hover:text-emerald-600">Education</a>
+            <a href="healthcare.html" class="block px-3 py-2 text-sm text-slate-600 hover:text-emerald-600">Healthcare</a>
+            <a href="environment.html" class="block px-3 py-2 text-sm text-slate-600 hover:text-emerald-600">Environment</a>
+            <a href="foodstuffs.html" class="block px-3 py-2 text-sm text-slate-600 hover:text-emerald-600">Foodstuffs</a>
+          </div>
+        </div>
+        <a href="gallery.html"
+          class="mobile-link block px-3 py-2 text-base font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md">Gallery</a>
+        <a href="contact.html"
+          class="mobile-link block px-3 py-2 text-base font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md">Contact</a>
+        <a href="donate.html"
+          class="donate-btn mobile-link block px-3 py-2 text-base font-medium text-emerald-600 hover:bg-emerald-50 rounded-md">Donate
+          Now</a>
+      </div>
+    </div>
+  </nav>
+
+    <main class="py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          <!-- Left Column: Content -->
+          <div class="lg:col-span-2 space-y-8">
+            <div class="rounded-2xl overflow-hidden shadow-lg">
+              <img src="images/foodstuffs.webp" alt="Ashbel Devid Gabru" class="w-full h-auto object-cover" referrerpolicy="no-referrer" />
+            </div>
+            
+            <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100">
+              <div class="flex flex-wrap gap-3 mb-4">
+                <span class="bg-rose-100 text-rose-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Urgent Help</span>
+                <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Tax Benefit</span>
+              </div>
+              <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-2">Fighting Hunger, Nourishing Lives</h1>
+              <p class="text-xl text-emerald-600 font-medium mb-6">Providing nutritious food and building hope for peoples in need.</p>
+              
+
+
+              <div class="prose prose-slate max-w-none text-slate-600 space-y-4">
+                <p>Hunger and food insecurity continue to affect millions of individuals and families, making access to nutritious food a critical need. Our food support initiatives are dedicated to ensuring that no one goes to bed hungry.</p>
+                <p>We believe that access to food is a basic human right and a foundation for a healthy and productive life. By addressing hunger with compassion and consistency, we strive to restore dignity, bring hope, and build stronger communities where everyone has the nourishment they need to thrive.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info & Donation -->
+          <div class="lg:col-span-1 space-y-8">
+            <div>
+              <h4 class="text-2xl font-bold text-slate-900 mb-6">Contact Information</h4>
+              <div class="space-y-4">
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center mr-4">
+                    <i class="fa-solid fa-location-dot text-emerald-600"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-slate-900">Address</p>
+                    <p class="text-slate-600 text-sm">E- Wing , Room No. 202, 2nd Floor , Dr. Babasaheb Ambedkar Nagar,
+                      Elphinston Road, Prabhadevi, S.B. Marg, Delisle Road , Mumbai 400013 , Maharashtra</p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center mr-4">
+                    <i class="fa-solid fa-phone text-emerald-600"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-slate-900">Phone</p>
+                    <p class="text-slate-600 text-sm">+91 91369 74979</p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center mr-4">
+                    <i class="fa-solid fa-envelope text-emerald-600"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-slate-900">Email</p>
+                    <p class="text-slate-600 text-sm">pvjctrust@gmail.com</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="donate" class="bg-yellow-50 p-8 rounded-2xl border border-yellow-100">
+              <h4 class="text-2xl font-bold text-slate-900 mb-4">Direct Bank Transfer</h4>
+              <p class="text-slate-600 mb-6 text-sm">You can make a direct donation to our bank account. All donations
+                are tax-exempt under section 80G.</p>
+              <div class="bg-white p-4 rounded-lg border border-yellow-200 space-y-2 text-xs">
+                <div class="flex justify-between"><span class="text-slate-500">Account Name:</span><span
+                    class="font-semibold text-slate-900 text-right">Pratham Vijay Janseva Charitable Trust</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Bank Name:</span><span
+                    class="font-semibold text-slate-900 text-right">Saraswat co-op Bank</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Account No:</span><span
+                    class="font-semibold text-slate-900 text-right">610000000079778</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">IFSC Code:</span><span
+                    class="font-semibold text-slate-900 text-right">SRCB0000006</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Branch Name:</span><span
+                    class="font-semibold text-slate-900 text-right">Madhu Kendra Branch Dadar West</span></div>
+              </div>
+              <div class="mt-6 bg-white p-2 rounded-xl border border-yellow-200 shadow-sm overflow-hidden">
+                <img src="images/live/payment/scanner.webp" alt="Scan to donate via UPI" class="w-full h-auto rounded-lg">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+      <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-8 mb-8">
+        <div class="col-span-1 md:col-span-2">
+          <img src="images/live/new-logo/live-logo.jpeg" class="h-24 w-auto object-contain" alt="Logo">
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-emerald-400 transition-colors">Home</a></li>
+            <li><a href="about.html" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+            <li><a href="gallery.html" class="hover:text-emerald-400 transition-colors">Gallery</a></li>
+            <li><a href="contact.html" class="hover:text-emerald-400 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">Our Services</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="education.html" class="hover:text-emerald-400 transition-colors">Education</a></li>
+            <li><a href="environment.html" class="hover:text-emerald-400 transition-colors">Environment</a></li>
+            <li><a href="healthcare.html" class="hover:text-emerald-400 transition-colors">Healthcare</a></li>
+            <li><a href="foodstuffs.html" class="hover:text-emerald-400 transition-colors">Foodstuffs</a></li>
+          </ul>
+        </div>
+        <div class="col-span-1 md:col-span-2">
+          <div class="flex items-center gap-2 mb-4">
+            <!-- <i class="fa-solid fa-heart text-emerald-500 text-2xl"></i> -->
+            <span class="font-bold text-xl text-white">Info</span>
+          </div>
+          <p class="text-slate-400 text-sm max-w-md mb-6">
+            Pratham Vijay Janseva Charitable Trust is dedicated to empowering lives and building a better future for the underprivileged through education, healthcare, and community support.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-colors"><i
+                class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-colors"><i
+                class="fa-brands fa-twitter"></i></a>
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-colors"><i
+                class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-slate-800 text-center text-sm text-slate-500">
+        <p>&copy; 2026 Pratham Vijay Janseva Charitable Trust. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="src/script.js"></script>
+  
+  <script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({pageLanguage: 'en'
+    ,
+    includedLanguages: 'en,hi,mr', // only these languages
+    layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+  }, 'google_translate_element');
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  </body>
+</html>

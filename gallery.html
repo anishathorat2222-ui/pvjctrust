@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery - Pratham Vijay Janseva Charitable Trust</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="src/style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-50 font-sans selection:bg-emerald-200 selection:text-emerald-900">
+  <!-- Top Bar -->
+  <div
+    class="bg-slate-900 text-slate-200 py-2 px-4 sm:px-6 lg:px-8 text-xs sm:text-sm flex justify-between items-center relative z-50">
+    <div class="hidden sm:flex items-center gap-6">
+      <a href="tel:+919136974979" class="flex items-center gap-2 hover:text-emerald-400 transition-colors"><i class="fa-solid fa-phone text-emerald-400"></i> +91 91369 74979</a>
+      <a href="mailto:pvjctrust@gmail.com" class="flex items-center gap-2 hover:text-emerald-400 transition-colors"><i class="fa-solid fa-envelope text-emerald-400"></i> pvjctrust@gmail.com</a>
+    </div>
+    <div class="flex items-center ml-auto gap-3">
+      <span class="hidden sm:inline font-medium text-slate-300">Translate:</span>
+      <div id="google_translate_element" class="min-h-[28px] flex items-center overflow-hidden rounded"></div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav id="navbar" class="w-full sticky top-0 z-50 transition-all duration-300 bg-white py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center">
+        <div class="flex-shrink-0 flex items-center">
+          <a href="index.html" class="flex items-center gap-2">
+            <!-- <i class="fa-solid fa-heart text-emerald-600 text-3xl"></i>
+            <span class="font-bold text-xl text-slate-800 hidden sm:block">Pratham Vijay Janseva</span>
+            <span class="font-bold text-xl text-slate-800 sm:hidden">PVJ Trust</span> -->
+            <img src="images/live/new-logo/live-logo.jpeg" class="h-16 w-auto object-contain" alt="Logo">
+          </a>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Home</a>
+          <a href="about.html" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">About Us</a>
+          <!-- Our Work Dropdown -->
+          <div class="relative group">
+            <a href="#"
+              class="text-slate-600 hover:text-emerald-600 font-medium transition-colors flex items-center gap-1">
+              Our Work
+              <i class="fa-solid fa-chevron-down text-sm"></i>
+            </a>
+
+            <!-- Dropdown Menu -->
+            <div
+              class="absolute left-0 mt-2 w-48 bg-white border border-slate-100 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+
+              <a href="education.html"
+                class="block px-4 py-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-600">Education</a>
+
+              <a href="healthcare.html"
+                class="block px-4 py-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-600">Healthcare</a>
+
+              <a href="environment.html"
+                class="block px-4 py-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-600">Environment</a>
+
+              <a href="foodstuffs.html"
+                class="block px-4 py-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-600">Foodstuffs</a>
+
+            </div>
+          </div>
+          <a href="gallery.html"
+            class="text-emerald-600 font-medium transition-colors border-b-2 border-emerald-600 pb-1">Gallery</a>
+          <a href="contact.html" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Contact</a>
+          <a href="donate.html"
+            class="bg-emerald-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-emerald-700 transition-colors shadow-sm">Donate
+            Now</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden flex items-center">
+          <button id="menu-btn" class="text-slate-600 hover:text-emerald-600 focus:outline-none">
+            <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
+            <i id="close-icon" class="fa-solid fa-xmark text-2xl hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 w-full shadow-lg">
+      <!-- <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-lg mt-2"> -->
+
+      <div class="mobile-nav px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="index.html"
+          class="mobile-link block px-3 py-2 text-base font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md">Home</a>
+        <a href="about.html"
+          class="mobile-link block px-3 py-2 text-base font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md">About
+          Us</a>
+        <div>
+          <button id="work-btn"
+            class="w-full flex justify-between items-center px-3 py-2 text-base font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md">
+            Our Work
+            <i id="work-icon" class="fa-solid fa-chevron-down text-sm transition-transform"></i>
+          </button>
+
+          <!-- Dropdown -->
+          <div id="work-menu" class="hidden pl-4 space-y-1">
+            <a href="education.html" class="block px-3 py-2 text-sm text-slate-600 hover:text-emerald-600">Education</a>
+            <a href="healthcare.html"
+              class="block px-3 py-2 text-sm text-slate-600 hover:text-emerald-600">Healthcare</a>
+            <a href="environment.html"
+              class="block px-3 py-2 text-sm text-slate-600 hover:text-emerald-600">Environment</a>
+            <a href="foodstuffs.html"
+              class="block px-3 py-2 text-sm text-slate-600 hover:text-emerald-600">Foodstuffs</a>
+          </div>
+        </div>
+        <a href="gallery.html"
+          class="mobile-link block px-3 py-2 text-base font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md">Gallery</a>
+        <a href="contact.html"
+          class="mobile-link block px-3 py-2 text-base font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md">Contact</a>
+        <a href="donate.html"
+          class="donate-btn mobile-link block px-3 py-2 text-base font-medium text-emerald-600 hover:bg-emerald-50 rounded-md">Donate
+          Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Page Hero / Banner -->
+    <section class="relative h-64 md:h-auto md:aspect-[1265/461] max-h-[460px] min-h-[260px] flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <picture>
+          <source media="(max-width: 767px)" srcset="images/banner/gallery-banner-m.webp">
+          <img src="images/banner/gallery-banner.webp" alt="Gallery Banner" class="w-full h-full object-cover object-center">
+        </picture>
+        <div class="absolute inset-0 bg-slate-900/70"></div>
+      </div>
+      <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8">
+        <h1 class="reveal text-4xl sm:text-5xl font-bold text-white mb-4">Gallery</h1>
+        <p class="reveal delay-200 text-lg text-emerald-100 max-w-2xl mx-auto">
+          A glimpse into our mission, showcasing lives touched and communities empowered through service.
+        </p>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="max-w-7xl mx-auto px-4 py-10">
+      <h2 class="text-3xl font-bold mb-6 text-center text-slate-800">Our Events Gallery</h2>
+
+      <!-- Tabs Navigation -->
+      <div class="flex justify-center mb-8">
+        <div class="inline-flex p-1 bg-slate-100 rounded-xl shadow-inner border border-slate-200 flex-wrap justify-center gap-1">
+          <button id="tab-shivjayanti"
+            class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 bg-white text-slate-800 shadow-sm border border-slate-200/50"
+            onclick="switchTab('shivjayanti')">
+            <i class="fa-solid fa-flag text-orange-500 mr-2 animate-pulse"></i>Chhatrapati Shivaji Maharaj Jayanti
+            <span class="block text-[10px] font-normal text-slate-500 mt-0.5">19 February 2026</span>
+          </button>
+          <button id="tab-kemhospital26"
+            class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-slate-800"
+            onclick="switchTab('kemhospital26')">
+            <i class="fa-solid fa-hospital text-emerald-600 mr-2"></i>KEM Hospital
+            <span class="block text-[10px] font-normal text-slate-400 mt-0.5">14 September 2026</span>
+          </button>
+          <button id="tab-kemhospital"
+            class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-slate-800"
+            onclick="switchTab('kemhospital')">
+            <i class="fa-solid fa-hospital text-emerald-600 mr-2"></i>KEM Hospital
+            <span class="block text-[10px] font-normal text-slate-400 mt-0.5">27 September 2025</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters Navigation (only shown for Shiv Jayanti) -->
+      <div id="media-filters" class="flex flex-wrap justify-center gap-3 mb-8">
+        <button id="filter-all"
+          class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white shadow-sm transition"
+          onclick="filterMedia('all')">All Activities</button>
+        <button id="filter-haldi-kumkum"
+          class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition"
+          onclick="filterMedia('haldi-kumkum')">Haldi Kumkum</button>
+        <button id="filter-awards"
+          class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition"
+          onclick="filterMedia('awards')">Awards Distribution</button>
+        <button id="filter-social-message"
+          class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition"
+          onclick="filterMedia('social-message')">Social Messages</button>
+        <button id="filter-sports"
+          class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition"
+          onclick="filterMedia('sports')">Sports</button>
+        <button id="filter-food-distribution"
+          class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition"
+          onclick="filterMedia('food-distribution')">Food Distribution</button>
+      </div>
+
+      <!-- GALLERY GRID -->
+      <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+        <!-- Dynamically populated via JS -->
+      </div>
+
+      <!-- Load More Container -->
+      <div id="load-more-container" class="flex justify-center mt-10 hidden">
+        <button id="load-more-btn"
+          class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-full shadow-md hover:shadow-lg transition duration-200 transform hover:-translate-y-0.5"
+          onclick="loadMore()">Load More Media</button>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox"
+      class="fixed inset-0 bg-black/95 hidden items-center justify-center z-[100] backdrop-blur-md transition-all duration-300 select-none">
+      
+      <!-- Counter Badge -->
+      <div id="lightbox-counter"
+        class="absolute top-4 left-4 z-[102] px-3 py-1.5 bg-black/60 backdrop-blur-md border border-white/20 rounded-full text-xs font-semibold text-white/90 shadow-md">
+        1 / 1
+      </div>
+
+      <!-- Close Button -->
+      <button id="lightbox-close" onclick="closeLightbox()"
+        class="absolute top-4 right-4 z-[102] w-10 h-10 rounded-full bg-black/60 hover:bg-emerald-600 text-white/80 hover:text-white backdrop-blur-md border border-white/20 text-lg flex items-center justify-center transition-all duration-200 hover:scale-110 focus:outline-none active:scale-95 cursor-pointer shadow-md"
+        aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Previous Button (Left) -->
+      <button id="lightbox-prev" onclick="navigateLightbox(-1, event)"
+        class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-[102] w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/60 hover:bg-emerald-600 text-white/90 hover:text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-200 hover:scale-110 focus:outline-none active:scale-95 cursor-pointer shadow-lg"
+        aria-label="Previous">
+        <i class="fa-solid fa-chevron-left text-base sm:text-lg"></i>
+      </button>
+
+      <!-- Next Button (Right) -->
+      <button id="lightbox-next" onclick="navigateLightbox(1, event)"
+        class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-[102] w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/60 hover:bg-emerald-600 text-white/90 hover:text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-200 hover:scale-110 focus:outline-none active:scale-95 cursor-pointer shadow-lg"
+        aria-label="Next">
+        <i class="fa-solid fa-chevron-right text-base sm:text-lg"></i>
+      </button>
+
+      <!-- Content Area -->
+      <div class="max-w-[90%] max-h-[85vh] sm:max-w-[85%] sm:max-h-[88vh] flex items-center justify-center relative p-2 sm:p-4">
+        <!-- IMAGE -->
+        <img id="lightbox-img" class="max-w-full max-h-[82vh] rounded-lg shadow-2xl hidden object-contain transition-opacity duration-200">
+
+        <!-- VIDEO -->
+        <video id="lightbox-video" controls class="max-w-full max-h-[82vh] rounded-lg shadow-2xl hidden object-contain transition-opacity duration-200"
+          src=""></video>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-8 mb-8">
+        <div class="col-span-1 md:col-span-2">
+          <img src="images/live/new-logo/live-logo.jpeg" class="h-24 w-auto object-contain" alt="Logo">
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-emerald-400 transition-colors">Home</a></li>
+            <li><a href="about.html" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+            <li><a href="gallery.html" class="hover:text-emerald-400 transition-colors">Gallery</a></li>
+            <li><a href="contact.html" class="hover:text-emerald-400 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">Our Services</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="education.html" class="hover:text-emerald-400 transition-colors">Education</a></li>
+            <li><a href="environment.html" class="hover:text-emerald-400 transition-colors">Environment</a></li>
+            <li><a href="healthcare.html" class="hover:text-emerald-400 transition-colors">Healthcare</a></li>
+            <li><a href="foodstuffs.html" class="hover:text-emerald-400 transition-colors">Foodstuffs</a></li>
+          </ul>
+        </div>
+        <div class="col-span-1 md:col-span-2">
+          <div class="flex items-center gap-2 mb-4">
+            <!-- <i class="fa-solid fa-heart text-emerald-500 text-2xl"></i> -->
+            <span class="font-bold text-xl text-white">Info</span>
+          </div>
+          <p class="text-slate-400 text-sm max-w-md mb-6">
+            Pratham Vijay Janseva Charitable Trust is dedicated to empowering lives and building a better future for the
+            underprivileged through education, healthcare, and community support.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-colors"><i
+                class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-colors"><i
+                class="fa-brands fa-twitter"></i></a>
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-colors"><i
+                class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-slate-800 text-center text-sm text-slate-500">
+        <p>&copy; 2026 Pratham Vijay Janseva Charitable Trust. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="src/script.js"></script>
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en'
+        ,
+        includedLanguages: 'en,hi,mr', // only these languages
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <script>
+    // Chhatrapati Shivaji Maharaj Jayanti - Media lists grouped by activity subfolders
+    const shivJayantiMediaFiles = {
+      "haldi kumkum": {
+        images: [
+          "WhatsApp Image 2026-07-15 at 11.28.05 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.06 PM (1).jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.06 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.10 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.14 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.16 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.17 PM (1).jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.17 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.19 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.20 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.22 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.24 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.26 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.27 PM.jpeg"
+        ],
+        videos: [
+          "WhatsApp Video 2026-07-15 at 11.30.45 PM.mp4"
+        ]
+      },
+      "awards": {
+        images: [
+          "WhatsApp Image 2026-07-15 at 11.23.15 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.29 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.31 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.32 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.35 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.41 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.42 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.44 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.47 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.48 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.52 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.55 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.56 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.58 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.28.59 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.29.05 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.29.06 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.29.17 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.29.21 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.30.35 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.30.37 PM (1).jpeg",
+          "WhatsApp Image 2026-07-15 at 11.30.37 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.30.39 PM (1).jpeg",
+          "WhatsApp Image 2026-07-15 at 11.30.39 PM (2).jpeg",
+          "WhatsApp Image 2026-07-15 at 11.30.39 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.30.40 PM.jpeg"
+        ],
+        videos: []
+      },
+      "social message": {
+        images: [
+          "WhatsApp Image 2026-07-15 at 11.29.07 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.29.08 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.29.10 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.29.13 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.29.14 PM.jpeg"
+        ],
+        videos: [
+          "WhatsApp Video 2026-07-15 at 11.30.47 PM.mp4",
+          "WhatsApp Video 2026-07-15 at 11.32.53 PM.mp4"
+        ]
+      },
+      "games & activities": {
+        images: [
+          "WhatsApp Image 2026-07-15 at 11.29.16 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.29.24 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.29.25 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.29.27 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.29.30 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.29.32 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.30.33 PM (1).jpeg",
+          "WhatsApp Image 2026-07-15 at 11.30.33 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.30.34 PM.jpeg",
+          "WhatsApp Image 2026-07-15 at 11.30.40 PM (2).jpeg",
+          "WhatsApp Image 2026-07-15 at 11.30.41 PM (1).jpeg",
+          "WhatsApp Image 2026-07-15 at 11.30.41 PM (2).jpeg",
+          "WhatsApp Image 2026-07-15 at 11.30.41 PM.jpeg"
+        ],
+        videos: [
+          "WhatsApp Video 2026-07-15 at 11.25.13 PM.mp4",
+          "WhatsApp Video 2026-07-15 at 11.28.39 PM.mp4",
+          "WhatsApp Video 2026-07-15 at 11.28.49 PM.mp4",
+          "WhatsApp Video 2026-07-15 at 11.29.03 PM.mp4",
+          "WhatsApp Video 2026-07-15 at 11.30.44 PM.mp4",
+          "WhatsApp Video 2026-07-15 at 11.30.45 PM (1).mp4",
+          "WhatsApp Video 2026-07-15 at 11.30.48 PM.mp4"
+        ]
+      },
+      "food distribution": {
+        images: [
+          "WhatsApp Image 2026-07-15 at 11.30.40 PM (1).jpeg",
+          "WhatsApp Image 2026-07-17 at 12.08.30 AM.jpeg",
+          "WhatsApp Image 2026-07-17 at 12.08.31 AM (1).jpeg",
+          "WhatsApp Image 2026-07-17 at 12.08.31 AM.jpeg",
+          "WhatsApp Image 2026-07-17 at 12.08.33 AM.jpeg"
+        ],
+        videos: [
+          "WhatsApp Video 2026-07-15 at 11.30.46 PM.mp4",
+          "WhatsApp Video 2026-07-15 at 11.30.48 PM (1).mp4"
+        ]
+      }
+    };
+
+    // Compile static fallback list
+    const staticShivJayantiMedia = [];
+    Object.keys(shivJayantiMediaFiles).forEach(category => {
+      const categoryData = shivJayantiMediaFiles[category];
+      categoryData.images.forEach(name => {
+        staticShivJayantiMedia.push({
+          category: category,
+          type: 'image',
+          src: `images/live/events/shiv-jayanti/${encodeURIComponent(category)}/${encodeURIComponent(name)}`
+        });
+      });
+      categoryData.videos.forEach(name => {
+        staticShivJayantiMedia.push({
+          category: category,
+          type: 'video',
+          src: `images/live/events/shiv-jayanti/${encodeURIComponent(category)}/${encodeURIComponent(name)}`
+        });
+      });
+    });
+
+    let shivJayantiMedia = [];
+
+    async function fetchShivJayantiMedia() {
+      try {
+        const response = await fetch('/api/gallery/shiv-jayanti');
+        if (response.ok) {
+          shivJayantiMedia = await response.json();
+        } else {
+          throw new Error('API response not ok');
+        }
+      } catch (e) {
+        console.warn("Failed to fetch gallery media from backend API, falling back to static list. Error:", e);
+        shivJayantiMedia = staticShivJayantiMedia;
+      }
+    }
+
+    const kemHospitalMediaFiles = [
+      { type: 'image', name: 'WhatsApp Image 2026-07-17 at 1.00.41 AM.jpeg' },
+      { type: 'image', name: 'WhatsApp Image 2026-07-17 at 1.00.42 AM (1).jpeg' },
+      { type: 'image', name: 'WhatsApp Image 2026-07-17 at 1.00.42 AM.jpeg' },
+      { type: 'image', name: 'WhatsApp Image 2026-07-17 at 1.00.43 AM (1).jpeg' },
+      { type: 'image', name: 'WhatsApp Image 2026-07-17 at 1.00.43 AM (2).jpeg' },
+      { type: 'image', name: 'WhatsApp Image 2026-07-17 at 1.00.43 AM (3).jpeg' },
+      { type: 'image', name: 'WhatsApp Image 2026-07-17 at 1.00.43 AM.jpeg' },
+      { type: 'image', name: 'WhatsApp Image 2026-07-17 at 1.00.44 AM (1).jpeg' },
+      { type: 'image', name: 'WhatsApp Image 2026-07-17 at 1.00.44 AM (2).jpeg' },
+      { type: 'image', name: 'WhatsApp Image 2026-07-17 at 1.00.44 AM.jpeg' },
+      { type: 'image', name: 'WhatsApp Image 2026-07-17 at 12.08.32 AM.jpeg' },
+      { type: 'video', name: 'WhatsApp Video 2026-07-17 at 1.00.42 AM.mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-07-17 at 1.00.45 AM.mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-07-17 at 1.01.04 AM.mp4' }
+    ];
+
+    const staticKemHospitalMedia = kemHospitalMediaFiles.map(item => ({
+      type: item.type,
+      src: `images/live/events/kem hospital/${encodeURIComponent(item.name)}`
+    }));
+
+    let kemHospitalMedia = [];
+
+    async function fetchKemHospitalMedia() {
+      try {
+        const response = await fetch('/api/gallery/kem-hospital');
+        if (response.ok) {
+          kemHospitalMedia = await response.json();
+        } else {
+          throw new Error('API response not ok');
+        }
+      } catch (e) {
+        console.warn("Failed to fetch gallery media from backend API, falling back to static list. Error:", e);
+        kemHospitalMedia = staticKemHospitalMedia;
+      }
+    }
+
+    const kemHospital26MediaFiles = [
+      { type: 'image', name: 'WhatsApp Image 2026-09-20 at 6.35.59 PM.jpeg' },
+      { type: 'image', name: 'WhatsApp Image 2026-09-20 at 6.36.17 PM.jpeg' },
+      { type: 'image', name: 'WhatsApp Image 2026-09-20 at 6.36.24 PM (1).jpeg' },
+      { type: 'image', name: 'WhatsApp Image 2026-09-20 at 6.36.24 PM (2).jpeg' },
+      { type: 'image', name: 'WhatsApp Image 2026-09-20 at 6.36.24 PM.jpeg' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 6.36.00 PM.mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 6.36.16 PM.mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 6.36.20 PM.mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 6.36.23 PM.mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 6.36.26 PM.mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 6.36.27 PM.mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 6.36.28 PM.mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 7.32.21 PM.mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 7.32.22 PM.mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 7.32.23 PM (1).mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 7.32.23 PM.mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 7.32.24 PM (1).mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 7.32.24 PM.mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 7.32.25 PM (1).mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 7.32.25 PM.mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 7.32.26 PM (1).mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 7.32.26 PM.mp4' },
+      { type: 'video', name: 'WhatsApp Video 2026-09-20 at 7.32.27 PM.mp4' },
+      { type: 'video', name: 'kem-26 video.mp4' }
+    ];
+
+    const staticKemHospital26Media = kemHospital26MediaFiles.map(item => ({
+      type: item.type,
+      src: `images/live/events/kem hospital 26/${encodeURIComponent(item.name)}`
+    }));
+
+    let kemHospital26Media = [];
+
+    async function fetchKemHospital26Media() {
+      try {
+        const response = await fetch('/api/gallery/kem-hospital-26');
+        if (response.ok) {
+          kemHospital26Media = await response.json();
+        } else {
+          throw new Error('API response not ok');
+        }
+      } catch (e) {
+        console.warn("Failed to fetch gallery media from backend API, falling back to static list. Error:", e);
+        kemHospital26Media = staticKemHospital26Media;
+      }
+    }
+
+    let currentTab = 'shivjayanti';
+    let currentFilter = 'all';
+    let visibleCount = 16;
+    const itemsPerPage = 16;
+
+    // DOM Elements
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxVideo = document.getElementById('lightbox-video');
+    const galleryGrid = document.getElementById('gallery-grid');
+    const mediaFilters = document.getElementById('media-filters');
+    const loadMoreContainer = document.getElementById('load-more-container');
+    const tabShiv = document.getElementById('tab-shivjayanti');
+    const tabKemHospital26 = document.getElementById('tab-kemhospital26');
+    const tabKemHospital = document.getElementById('tab-kemhospital');
+
+    const filterToCategoryMap = {
+      'haldi-kumkum': 'haldi kumkum',
+      'awards': 'awards',
+      'social-message': 'social message',
+      'sports': 'games & activities',
+      'food-distribution': 'food distribution'
+    };
+
+    function renderGallery() {
+      let list = [];
+      if (currentTab === 'kemhospital26') {
+        list = kemHospital26Media;
+      } else if (currentTab === 'kemhospital') {
+        list = kemHospitalMedia;
+      } else {
+        if (currentFilter === 'all') {
+          list = shivJayantiMedia;
+        } else {
+          const targetCategory = filterToCategoryMap[currentFilter];
+          list = shivJayantiMedia.filter(item => item.category === targetCategory);
+        }
+      }
+
+      const sliced = list.slice(0, visibleCount);
+      galleryGrid.innerHTML = '';
+
+      sliced.forEach((item, index) => {
+        const card = document.createElement('div');
+
+        if (item.type === 'video') {
+          card.className = "relative cursor-pointer group rounded-xl overflow-hidden h-48 bg-slate-950 border border-slate-900 shadow-md flex items-center justify-center";
+          card.onclick = () => openLightboxByIndex(index);
+          card.innerHTML = `
+          <video class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition duration-300" preload="metadata" src="${item.src}"></video>
+          <div class="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition duration-300"></div>
+          <div class="relative z-10 w-12 h-12 rounded-full bg-emerald-600/95 text-white flex items-center justify-center shadow-lg group-hover:bg-emerald-500 group-hover:scale-110 transition duration-300">
+            <i class="fa-solid fa-play text-lg ml-1"></i>
+          </div>
+          <div class="absolute top-2 right-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-semibold text-white flex items-center gap-1">
+            <i class="fa-solid fa-video text-[9px]"></i> VIDEO
+          </div>
+        `;
+        } else {
+          card.className = "cursor-pointer group relative overflow-hidden rounded-xl shadow-md border border-slate-100 bg-white h-48";
+          card.onclick = () => openLightboxByIndex(index);
+          card.innerHTML = `
+          <img src="${item.src}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" alt="Gallery photo">
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition duration-300"></div>
+        `;
+        }
+
+        galleryGrid.appendChild(card);
+      });
+
+      if (sliced.length < list.length) {
+        loadMoreContainer.classList.remove('hidden');
+      } else {
+        loadMoreContainer.classList.add('hidden');
+      }
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      visibleCount = itemsPerPage;
+      currentFilter = 'all';
+
+      // Reset active filters styling
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = "filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition";
+      });
+      const defaultFilterBtn = document.getElementById('filter-all');
+      if (defaultFilterBtn) {
+        defaultFilterBtn.className = "filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white shadow-sm transition";
+      }
+
+      [tabShiv, tabKemHospital26, tabKemHospital].forEach(btn => {
+        if (btn) {
+          btn.className = "px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-slate-800";
+        }
+      });
+
+      if (tab === 'shivjayanti') {
+        if (tabShiv) tabShiv.className = "px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 bg-white text-slate-800 shadow-sm border border-slate-200/50";
+        mediaFilters.classList.remove('hidden');
+        mediaFilters.classList.add('flex');
+      } else if (tab === 'kemhospital26') {
+        if (tabKemHospital26) tabKemHospital26.className = "px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 bg-white text-slate-800 shadow-sm border border-slate-200/50";
+        mediaFilters.classList.remove('flex');
+        mediaFilters.classList.add('hidden');
+      } else if (tab === 'kemhospital') {
+        if (tabKemHospital) tabKemHospital.className = "px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 bg-white text-slate-800 shadow-sm border border-slate-200/50";
+        mediaFilters.classList.remove('flex');
+        mediaFilters.classList.add('hidden');
+      }
+
+      renderGallery();
+    }
+
+    function filterMedia(filter) {
+      currentFilter = filter;
+      visibleCount = itemsPerPage;
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = "filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition";
+      });
+
+      const activeBtn = document.getElementById(`filter-${filter}`);
+      if (activeBtn) {
+        activeBtn.className = "filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white shadow-sm transition";
+      }
+
+      renderGallery();
+    }
+
+    function loadMore() {
+      visibleCount += itemsPerPage;
+      renderGallery();
+    }
+
+    let currentLightboxIndex = 0;
+
+    function getCurrentFilteredMediaList() {
+      let list = [];
+      if (currentTab === 'kemhospital26') {
+        list = kemHospital26Media;
+      } else if (currentTab === 'kemhospital') {
+        list = kemHospitalMedia;
+      } else {
+        if (currentFilter === 'all') {
+          list = shivJayantiMedia;
+        } else {
+          const targetCategory = filterToCategoryMap[currentFilter];
+          list = shivJayantiMedia.filter(item => item.category === targetCategory);
+        }
+      }
+      return list;
+    }
+
+    function openLightboxByIndex(index) {
+      const list = getCurrentFilteredMediaList();
+      if (!list || list.length === 0) return;
+
+      // Smooth wrap around
+      if (index < 0) {
+        currentLightboxIndex = list.length - 1;
+      } else if (index >= list.length) {
+        currentLightboxIndex = 0;
+      } else {
+        currentLightboxIndex = index;
+      }
+
+      const item = list[currentLightboxIndex];
+      if (!item) return;
+
+      // Update counter
+      const counter = document.getElementById('lightbox-counter');
+      if (counter) {
+        counter.textContent = `${currentLightboxIndex + 1} / ${list.length}`;
+      }
+
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden'; // Disable page scrolling
+
+      if (item.type === 'video') {
+        lightboxImg.classList.add('hidden');
+        lightboxVideo.classList.remove('hidden');
+        if (lightboxVideo.src !== item.src) {
+          lightboxVideo.src = item.src;
+        }
+        lightboxVideo.play().catch(e => console.log("Autoplay blocked or video error:", e));
+      } else {
+        lightboxVideo.classList.add('hidden');
+        lightboxVideo.pause();
+        lightboxVideo.src = '';
+        lightboxImg.classList.remove('hidden');
+        lightboxImg.src = item.src;
+      }
+    }
+
+    function openLightbox(src, type) {
+      const list = getCurrentFilteredMediaList();
+      const index = list.findIndex(item => item.src === src);
+      if (index !== -1) {
+        openLightboxByIndex(index);
+      } else {
+        currentLightboxIndex = 0;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        const counter = document.getElementById('lightbox-counter');
+        if (counter) counter.textContent = `1 / 1`;
+
+        if (type === 'video') {
+          lightboxImg.classList.add('hidden');
+          lightboxVideo.classList.remove('hidden');
+          lightboxVideo.src = src;
+          lightboxVideo.play().catch(e => console.log("Autoplay blocked or video error:", e));
+        } else {
+          lightboxVideo.classList.add('hidden');
+          lightboxVideo.pause();
+          lightboxVideo.src = '';
+          lightboxImg.classList.remove('hidden');
+          lightboxImg.src = src;
+        }
+      }
+    }
+
+    function navigateLightbox(direction, e) {
+      if (e) e.stopPropagation();
+      openLightboxByIndex(currentLightboxIndex + direction);
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = ''; // Restore page scrolling
+
+      // Stop video playback and clear source
+      lightboxVideo.pause();
+      lightboxVideo.src = '';
+      lightboxImg.src = '';
+    }
+
+    // Click outside backdrop to close
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    // Keyboard navigation: ArrowRight (Next), ArrowLeft (Prev), Escape (Close)
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          closeLightbox();
+        } else if (e.key === 'ArrowRight') {
+          navigateLightbox(1);
+        } else if (e.key === 'ArrowLeft') {
+          navigateLightbox(-1);
+        }
+      }
+    });
+
+    // Mobile Touch Swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    lightbox.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const swipeDistance = touchEndX - touchStartX;
+      if (Math.abs(swipeDistance) > 40) {
+        if (swipeDistance < 0) {
+          navigateLightbox(1);
+        } else {
+          navigateLightbox(-1);
+        }
+      }
+    }, { passive: true });
+
+    // Initial render
+    document.addEventListener('DOMContentLoaded', async () => {
+      await Promise.all([
+        fetchShivJayantiMedia(),
+        fetchKemHospitalMedia(),
+        fetchKemHospital26Media()
+      ]);
+      renderGallery();
+    });
+  </script>
+
+
+</body>
+
+</html>

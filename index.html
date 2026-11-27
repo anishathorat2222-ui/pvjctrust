@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pratham Vijay Janseva Charitable Trust</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="src/style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-slate-50 font-sans selection:bg-emerald-200 selection:text-emerald-900">
+  <!-- Top Bar -->
+  <div
+    class="bg-slate-900 text-slate-200 py-2 px-4 sm:px-6 lg:px-8 text-xs sm:text-sm flex justify-between items-center relative z-50">
+    <div class="top-icon sm:flex items-center gap-6">
+      <a href="tel:+919136974979" class="flex items-center gap-2 hover:text-emerald-400 transition-colors"><i
+          class="fa-solid fa-phone text-emerald-400"></i><span class="mobile-hide">+91 91369 74979</span></a>
+      <a href="mailto:pvjctrust@gmail.com" class="flex items-center gap-2 hover:text-emerald-400 transition-colors"><i
+          class="fa-solid fa-envelope text-emerald-400"></i><span class="mobile-hide">pvjctrust@gmail.com</span></a>
+    </div>
+    <div class="flex items-center ml-auto gap-3">
+      <!-- <span class="hidden sm:inline font-medium text-slate-300">Translate:</span> -->
+      <div id="google_translate_element"></div>
+    </div>
+
+  </div>
+
+  <!-- Navbar -->
+  <nav id="navbar" class="w-full sticky top-0 z-50 transition-all duration-300 bg-white py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center">
+        <div class="flex-shrink-0 flex items-center">
+          <a href="index.html" class="flex items-center gap-2">
+            <!-- <i class="fa-solid fa-heart text-emerald-600 text-3xl"></i>
+            <span class="font-bold text-xl text-slate-800 hidden sm:block">Pratham Vijay Janseva</span>
+            <span class="font-bold text-xl text-slate-800 sm:hidden">PVJ Trust</span> -->
+            <img src="images/live/new-logo/live-logo.jpeg" class="h-16 w-auto object-contain" alt="Logo">
+          </a>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Home</a>
+          <a href="about.html" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">About Us</a>
+          <!-- Our Work Dropdown -->
+          <div class="relative group">
+            <a href="#"
+              class="text-slate-600 hover:text-emerald-600 font-medium transition-colors flex items-center gap-1">
+              Our Work
+              <i class="fa-solid fa-chevron-down text-sm"></i>
+            </a>
+
+            <!-- Dropdown Menu -->
+            <div
+              class="absolute left-0 mt-2 w-48 bg-white border border-slate-100 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+
+              <a href="education.html"
+                class="block px-4 py-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-600">Education</a>
+
+              <a href="healthcare.html"
+                class="block px-4 py-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-600">Healthcare</a>
+
+              <a href="environment.html"
+                class="block px-4 py-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-600">Environment</a>
+
+              <a href="foodstuffs.html"
+                class="block px-4 py-2 text-slate-600 hover:bg-emerald-50 hover:text-emerald-600">Foodstuffs</a>
+
+            </div>
+          </div>
+          <a href="gallery.html" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Gallery</a>
+          <a href="contact.html" class="text-slate-600 hover:text-emerald-600 font-medium transition-colors">Contact</a>
+          <a href="donate.html"
+            class="bg-emerald-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-emerald-700 transition-colors shadow-sm">Donate
+            Now</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden flex items-center">
+          <button id="menu-btn" class="text-slate-600 hover:text-emerald-600 focus:outline-none">
+            <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
+            <i id="close-icon" class="fa-solid fa-xmark text-2xl hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 w-full shadow-lg">
+      <!-- <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-lg mt-2"> -->
+
+      <div class="mobile-nav px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="index.html"
+          class="mobile-link block px-3 py-2 text-base font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md">Home</a>
+        <a href="about.html"
+          class="mobile-link block px-3 py-2 text-base font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md">About
+          Us</a>
+        <div>
+          <button id="work-btn"
+            class="w-full flex justify-between items-center px-3 py-2 text-base font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md">
+            Our Work
+            <i id="work-icon" class="fa-solid fa-chevron-down text-sm transition-transform"></i>
+          </button>
+
+          <!-- Dropdown -->
+          <div id="work-menu" class="hidden pl-4 space-y-1">
+            <a href="education.html" class="block px-3 py-2 text-sm text-slate-600 hover:text-emerald-600">Education</a>
+            <a href="healthcare.html"
+              class="block px-3 py-2 text-sm text-slate-600 hover:text-emerald-600">Healthcare</a>
+            <a href="environment.html"
+              class="block px-3 py-2 text-sm text-slate-600 hover:text-emerald-600">Environment</a>
+            <a href="foodstuffs.html"
+              class="block px-3 py-2 text-sm text-slate-600 hover:text-emerald-600">Foodstuffs</a>
+          </div>
+        </div>
+        <a href="gallery.html"
+          class="mobile-link block px-3 py-2 text-base font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md">Gallery</a>
+        <a href="contact.html"
+          class="mobile-link block px-3 py-2 text-base font-medium text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md">Contact</a>
+        <a href="donate.html"
+          class="donate-btn mobile-link block px-3 py-2 text-base font-medium text-emerald-600 hover:bg-emerald-50 rounded-md">Donate
+          Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="relative min-h-[calc(100vh-116px)] flex items-center justify-center py-20">
+      <div class="absolute inset-0 z-0">
+        <picture>
+          <source media="(max-width: 767px)" srcset="images/banner/mobile-banner.webp">
+          <img src="images/banner/home-banner.webp" alt="Home Banner" class="w-full h-full object-cover object-center">
+        </picture>
+        <div class="absolute inset-0 bg-slate-900/60"></div>
+      </div>
+      <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <h1 class="reveal text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+          Empowering Lives, <br class="hidden sm:block" />
+          <span class="text-emerald-400">Building Futures</span>
+        </h1>
+        <p class="reveal delay-200 text-lg sm:text-xl text-slate-200 mb-10 max-w-2xl mx-auto">
+          Join us in our mission to provide education, healthcare, and support to those who need it most. Together, we
+          can create a world of opportunities.
+        </p>
+        <div class="reveal delay-400 flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#donate"
+            class="bg-emerald-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-emerald-700 transition-all shadow-lg hover:shadow-xl text-lg">Make
+            a Donation</a>
+          <a href="#contact"
+            class="bg-white text-slate-800 px-8 py-4 rounded-full font-semibold hover:bg-slate-50 transition-all shadow-lg hover:shadow-xl text-lg border border-transparent">Become
+            a Volunteer</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="reveal-left relative">
+            <div class="aspect-w-4 aspect-h-3 rounded-2xl overflow-hidden shadow-2xl">
+              <img src="images/banner/about-home.webp" alt="Children learning" class="object-cover w-full h-full"
+                referrerpolicy="no-referrer" />
+            </div>
+            <div class="absolute -bottom-6 -right-6 bg-yellow-400 p-6 rounded-2xl shadow-xl hidden sm:block">
+              <p class="text-4xl font-bold text-slate-900">15+</p>
+              <p class="text-slate-800 font-medium">Years of Service</p>
+            </div>
+          </div>
+
+          <div class="reveal-right">
+            <h2 class="text-emerald-600 font-semibold tracking-wide uppercase text-sm mb-2">About Us</h2>
+            <h3 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-6">Dedicated to Social Welfare & Community
+              Building</h3>
+            <div class="space-y-6 text-slate-600">
+              <p>Pratham Vijay Janseva Charitable Trust is a non-profit organization committed to uplifting the
+                underprivileged sections of society. Founded with a vision of equality and opportunity for all, we work
+                tirelessly to bring positive change.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                <div>
+                  <h4 class="flex items-center text-lg font-semibold text-slate-900 mb-2">
+                    <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center mr-3">
+                      <i class="fa-solid fa-heart text-emerald-600 text-sm"></i>
+                    </div>
+                    Our Mission
+                  </h4>
+                  <p class="text-sm">To empower marginalized communities through education, healthcare, and sustainable
+                    livelihood programs.</p>
+                </div>
+                <div>
+                  <h4 class="flex items-center text-lg font-semibold text-slate-900 mb-2">
+                    <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                      <i class="fa-solid fa-users text-blue-600 text-sm"></i>
+                    </div>
+                    Our Vision
+                  </h4>
+                  <p class="text-sm">A society where every individual has access to basic rights, dignity, and
+                    opportunities to thrive.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Causes -->
+    <section id="work" class="py-20 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2 class="text-emerald-600 font-semibold tracking-wide uppercase text-sm mb-2">What We Do</h2>
+          <h3 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Our Primary Causes</h3>
+          <p class="text-slate-600 text-lg">We focus on key areas that create the most significant impact in building a
+            sustainable and equitable society.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Cause 1 -->
+          <div
+            class="reveal delay-100 bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 border border-slate-100 flex flex-col">
+            <div class="h-48 overflow-hidden relative">
+              <picture>
+                <source media="(max-width: 767px)" srcset="images/banner/education-m.webp">
+                <img src="images/banner/education.webp" alt="Child Education"
+                  class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                  referrerpolicy="no-referrer" />
+              </picture>
+              <div
+                class="absolute top-4 right-4 w-12 h-12 rounded-full bg-emerald-50 flex items-center justify-center shadow-sm">
+                <i class="fa-solid fa-book-open text-emerald-600 text-xl"></i>
+              </div>
+            </div>
+            <div class="p-6 flex-grow flex flex-col">
+              <h4 class="text-xl font-bold text-slate-900 mb-3">Child Education</h4>
+              <p class="text-slate-600 text-sm mb-6 flex-grow">Providing quality education and learning materials to
+                underprivileged to secure their future.</p>
+              <a href="education.html"
+                class="inline-flex items-center text-emerald-600 font-semibold hover:text-emerald-700 transition-colors text-sm group mt-auto">
+                Read More <i
+                  class="fa-solid fa-arrow-right ml-1 transform group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
+          </div>
+          <!-- Cause 2 -->
+          <div
+            class="reveal delay-200 bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 border border-slate-100 flex flex-col">
+            <div class="h-48 overflow-hidden relative">
+              <picture>
+                <source media="(max-width: 767px)" srcset="images/banner/foodstuffs-m.webp">
+                <img src="images/banner/foodstuffs.webp" alt="Orphanage Support"
+                  class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                  referrerpolicy="no-referrer" />
+              </picture>
+              <div
+                class="absolute top-4 right-4 w-12 h-12 rounded-full bg-rose-50 flex items-center justify-center shadow-sm">
+                <i class="fa-solid fa-heart text-rose-500 text-xl"></i>
+              </div>
+            </div>
+            <div class="p-6 flex-grow flex flex-col">
+              <h4 class="text-xl font-bold text-slate-900 mb-3">Foodstuffs</h4>
+              <p class="text-slate-600 text-sm mb-6 flex-grow">Creating safe, loving homes and providing holistic care
+                for orphaned and abandoned children.</p>
+              <a href="foodstuffs.html"
+                class="inline-flex items-center text-emerald-600 font-semibold hover:text-emerald-700 transition-colors text-sm group mt-auto">
+                Read More <i
+                  class="fa-solid fa-arrow-right ml-1 transform group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
+          </div>
+          <!-- Cause 3 -->
+          <div
+            class="reveal delay-300 bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 border border-slate-100 flex flex-col">
+            <div class="h-48 overflow-hidden relative">
+              <img src="images/environment.webp" alt="Women Empowerment"
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                referrerpolicy="no-referrer" />
+              <div
+                class="absolute top-4 right-4 w-12 h-12 rounded-full bg-purple-50 flex items-center justify-center shadow-sm">
+                <i class="fa-solid fa-users text-purple-600 text-xl"></i>
+              </div>
+            </div>
+            <div class="p-6 flex-grow flex flex-col">
+              <h4 class="text-xl font-bold text-slate-900 mb-3">Environment</h4>
+              <p class="text-slate-600 text-sm mb-6 flex-grow">Protecting nature today to ensure a greener, healthier
+                tomorrow for all communities.</p>
+              <a href="environment.html"
+                class="inline-flex items-center text-emerald-600 font-semibold hover:text-emerald-700 transition-colors text-sm group mt-auto">
+                Read More <i
+                  class="fa-solid fa-arrow-right ml-1 transform group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
+          </div>
+          <!-- Cause 4 -->
+          <div
+            class="reveal delay-400 bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 border border-slate-100 flex flex-col">
+            <div class="h-48 overflow-hidden relative">
+              <img src="images/healthcare.webp" alt="Healthcare"
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                referrerpolicy="no-referrer" />
+              <div
+                class="absolute top-4 right-4 w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center shadow-sm">
+                <i class="fa-solid fa-stethoscope text-blue-600 text-xl"></i>
+              </div>
+            </div>
+            <div class="p-6 flex-grow flex flex-col">
+              <h4 class="text-xl font-bold text-slate-900 mb-3">Healthcare</h4>
+              <p class="text-slate-600 text-sm mb-6 flex-grow">Organizing free medical camps, providing essential
+                medicines, and promoting health awareness.</p>
+              <a href="healthcare.html"
+                class="inline-flex items-center text-emerald-600 font-semibold hover:text-emerald-700 transition-colors text-sm group mt-auto">
+                Read More <i
+                  class="fa-solid fa-arrow-right ml-1 transform group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact -->
+    <!-- <section class="py-16 bg-emerald-600 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10 pointer-events-none">
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full border-[20px] border-white"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full border-[20px] border-white"></div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center divide-x divide-emerald-500/50">
+          <div class="reveal-scale delay-100 px-4">
+            <p class="text-4xl sm:text-5xl font-bold text-white mb-2">1000+</p>
+            <p class="text-emerald-100 font-medium text-sm sm:text-base">Children Helped</p>
+          </div>
+          <div class="reveal-scale delay-200 px-4">
+            <p class="text-4xl sm:text-5xl font-bold text-white mb-2">50+</p>
+            <p class="text-emerald-100 font-medium text-sm sm:text-base">Active Volunteers</p>
+          </div>
+          <div class="reveal-scale delay-300 px-4">
+            <p class="text-4xl sm:text-5xl font-bold text-white mb-2">15+</p>
+            <p class="text-emerald-100 font-medium text-sm sm:text-base">Years of Service</p>
+          </div>
+          <div class="reveal-scale delay-400 px-4">
+            <p class="text-4xl sm:text-5xl font-bold text-white mb-2">25+</p>
+            <p class="text-emerald-100 font-medium text-sm sm:text-base">Communities Reached</p>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- Transparency & Legal Information -->
+    <section class="py-16 bg-slate-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <h3 class="text-3xl sm:text-4xl font-bold mb-4 reveal">Transparency & Legal Status</h3>
+          <p class="text-slate-300 reveal delay-100">
+            We believe in complete transparency with our donors and well-wishers. Pratham Vijay Janseva Charitable
+            Trust is a registered non-profit organization.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card 1: Registration Certificate -->
+          <div
+            class="reveal delay-100 bg-slate-800/40 border border-slate-700/50 p-6 rounded-2xl flex flex-col justify-between hover:border-emerald-500/50 hover:bg-slate-800/70 transition-all duration-300 group">
+            <div>
+              <div
+                class="w-12 h-12 rounded-xl bg-emerald-950/50 flex items-center justify-center mb-4 border border-emerald-900/50 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-file-contract text-emerald-400 text-xl"></i>
+              </div>
+              <h4 class="text-lg font-bold text-white mb-2">Registration Certificate</h4>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                E-37672(M) under Bombay Public Trust Act, 1950.
+              </p>
+            </div>
+            <a href="#"
+              class="view-doc-btn mt-6 w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors shadow-md"
+              data-doc-title="Registration Certificate" data-images="images/live/docs/registration.webp">
+              View Document <i class="fa-solid fa-eye text-xs"></i>
+            </a>
+          </div>
+
+          <!-- Card 2: 80G Tax Exemption -->
+          <div
+            class="reveal delay-200 bg-slate-800/40 border border-slate-700/50 p-6 rounded-2xl flex flex-col justify-between hover:border-emerald-500/50 hover:bg-slate-800/70 transition-all duration-300 group">
+            <div>
+              <div
+                class="w-12 h-12 rounded-xl bg-emerald-950/50 flex items-center justify-center mb-4 border border-emerald-900/50 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-file-invoice-dollar text-emerald-400 text-xl"></i>
+              </div>
+              <h4 class="text-lg font-bold text-white mb-2">80G Tax Exemption</h4>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Donations are tax-exempt under section 80G of the Income Tax Act.
+              </p>
+            </div>
+            <a href="#"
+              class="view-doc-btn mt-6 w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors shadow-md"
+              data-doc-title="80G Tax Exemption Certificate"
+              data-images="images/live/docs/80g-2.webp,images/live/docs/80g-1.webp">
+              View Document <i class="fa-solid fa-eye text-xs"></i>
+            </a>
+          </div>
+
+          <!-- Card 3: 12A Tax Exemption -->
+          <div
+            class="reveal delay-300 bg-slate-800/40 border border-slate-700/50 p-6 rounded-2xl flex flex-col justify-between hover:border-emerald-500/50 hover:bg-slate-800/70 transition-all duration-300 group">
+            <div>
+              <div
+                class="w-12 h-12 rounded-xl bg-emerald-950/50 flex items-center justify-center mb-4 border border-emerald-900/50 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-building-columns text-emerald-400 text-xl"></i>
+              </div>
+              <h4 class="text-lg font-bold text-white mb-2">12A Tax Exemption</h4>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Registered under Section 12A of the Income Tax Act for tax exemptions.
+              </p>
+            </div>
+            <a href="#"
+              class="view-doc-btn mt-6 w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors shadow-md"
+              data-doc-title="12A Tax Exemption Certificate"
+              data-images="images/live/docs/12a-1.webp,images/live/docs/12a-2.webp">
+              View Document <i class="fa-solid fa-eye text-xs"></i>
+            </a>
+          </div>
+
+          <!-- Card 4: NITI Aayog Darpan -->
+          <div
+            class="reveal delay-400 bg-slate-800/40 border border-slate-700/50 p-6 rounded-2xl flex flex-col justify-between hover:border-emerald-500/50 hover:bg-slate-800/70 transition-all duration-300 group">
+            <div>
+              <div
+                class="w-12 h-12 rounded-xl bg-emerald-950/50 flex items-center justify-center mb-4 border border-emerald-900/50 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-id-card text-emerald-400 text-xl"></i>
+              </div>
+              <h4 class="text-lg font-bold text-white mb-2">NITI Aayog Darpan</h4>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Registered on NITI Aayog NGO-Darpan Portal. Unique ID: MH/2026/1037045.
+              </p>
+            </div>
+            <a href="#"
+              class="view-doc-btn mt-6 w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors shadow-md"
+              data-doc-title="NITI Aayog Darpan Certificate" data-images="images/live/docs/niti-aayog.webp">
+              View Document <i class="fa-solid fa-eye text-xs"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Contact -->
+    <section id="contact" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2 class="text-emerald-600 font-semibold tracking-wide uppercase text-sm mb-2">Get Involved</h2>
+          <h3 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Contact & Donation</h3>
+          <p class="text-slate-600 text-lg">Your support can change lives. Reach out to us or make a direct contribution
+            to our cause.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <!-- Form -->
+          <div class="reveal bg-slate-50 p-8 rounded-2xl border border-slate-100">
+            <h4 class="text-2xl font-bold text-slate-900 mb-6">Send us a message</h4>
+            <form class="space-y-6" onsubmit="event.preventDefault();">
+              <div>
+                <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+                <input type="text" id="name"
+                  class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-shadow"
+                  placeholder="John Doe" />
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+                <input type="email" id="email"
+                  class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-shadow"
+                  placeholder="john@example.com" />
+              </div>
+              <div>
+                <label for="message" class="block text-sm font-medium text-slate-700 mb-1">Message</label>
+                <textarea id="message" rows="4"
+                  class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-shadow resize-none"
+                  placeholder="How would you like to help?"></textarea>
+              </div>
+              <button type="submit"
+                class="w-full bg-emerald-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-emerald-700 transition-colors shadow-sm">Send
+                Message</button>
+            </form>
+          </div>
+
+          <!-- Info & Donation -->
+          <div class="reveal delay-200 space-y-8">
+            <div>
+              <h4 class="text-2xl font-bold text-slate-900 mb-6">Contact Information</h4>
+              <div class="space-y-4">
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center mr-4">
+                    <i class="fa-solid fa-location-dot text-emerald-600"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-slate-900">Address</p>
+                    <p class="text-slate-600">E- Wing , Room No. 202, 2nd Floor , Dr. Babasaheb Ambedkar Nagar,
+                      Elphinston Road, Prabhadevi, S.B. Marg, Delisle Road , Mumbai 400013 , Maharashtra</p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center mr-4">
+                    <i class="fa-solid fa-phone text-emerald-600"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-slate-900">Phone</p>
+                    <p class="text-slate-600">+91 91369 74979</p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center mr-4">
+                    <i class="fa-solid fa-envelope text-emerald-600"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-slate-900">Email</p>
+                    <p class="text-slate-600">pvjctrust@gmail.com</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="donate" class="bg-yellow-50 p-8 rounded-2xl border border-yellow-100">
+              <h4 class="text-2xl font-bold text-slate-900 mb-4">Direct Bank Transfer</h4>
+              <p class="text-slate-600 mb-6 text-sm">You can make a direct donation to our bank account. All donations
+                are tax-exempt under section 80G.</p>
+              <div class="bg-white p-4 rounded-lg border border-yellow-200 space-y-2 text-sm">
+                <div class="flex justify-between"><span class="text-slate-500">Account Name:</span><span
+                    class="font-semibold text-slate-900 text-right">Pratham Vijay Janseva Charitable Trust</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Bank Name:</span><span
+                    class="font-semibold text-slate-900 text-right">Saraswat co-op Bank</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Account No:</span><span
+                    class="font-semibold text-slate-900 text-right">610000000079778</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">IFSC Code:</span><span
+                    class="font-semibold text-slate-900 text-right">SRCB0000006</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Branch Name:</span><span
+                    class="font-semibold text-slate-900 text-right">Madhu Kendra Branch Dadar West</span></div>
+              </div>
+              <div class="mt-6 bg-white p-2 rounded-xl border border-yellow-200 shadow-sm overflow-hidden">
+                <img src="images/live/payment/scanner.webp" alt="Scan to donate via UPI" class="w-full h-auto rounded-lg">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-8 mb-8">
+        <div class="col-span-1 md:col-span-2">
+          <img src="images/live/new-logo/live-logo.jpeg" class="h-24 w-auto object-contain" alt="Logo">
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="index.html" class="hover:text-emerald-400 transition-colors">Home</a></li>
+            <li><a href="about.html" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+            <li><a href="gallery.html" class="hover:text-emerald-400 transition-colors">Gallery</a></li>
+            <li><a href="contact.html" class="hover:text-emerald-400 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">Our Services</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="education.html" class="hover:text-emerald-400 transition-colors">Education</a></li>
+            <li><a href="environment.html" class="hover:text-emerald-400 transition-colors">Environment</a></li>
+            <li><a href="healthcare.html" class="hover:text-emerald-400 transition-colors">Healthcare</a></li>
+            <li><a href="foodstuffs.html" class="hover:text-emerald-400 transition-colors">Foodstuffs</a></li>
+          </ul>
+        </div>
+        <div class="col-span-1 md:col-span-2">
+          <div class="flex items-center gap-2 mb-4">
+            <!-- <i class="fa-solid fa-heart text-emerald-500 text-2xl"></i> -->
+            <span class="font-bold text-xl text-white">Info</span>
+          </div>
+          <p class="text-slate-400 text-sm max-w-md mb-6">
+            Pratham Vijay Janseva Charitable Trust is dedicated to empowering lives and building a better future for the
+            underprivileged through education, healthcare, and community support.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-colors"><i
+                class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-colors"><i
+                class="fa-brands fa-twitter"></i></a>
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-colors"><i
+                class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-slate-800 text-center text-sm text-slate-500">
+        <p>&copy; 2026 Pratham Vijay Janseva Charitable Trust. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="src/script.js"></script>
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en'
+        ,
+        includedLanguages: 'en,hi,mr', // only these languages
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <!-- <script>
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const menuIcon = document.getElementById("menu-icon");
+    const closeIcon = document.getElementById("close-icon");
+    const mobileLinks = document.querySelectorAll(".mobile-link");
+
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+      menuIcon.classList.toggle("hidden");
+      closeIcon.classList.toggle("hidden");
+    });
+
+    // close menu when clicking a link
+    mobileLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        menuIcon.classList.remove("hidden");
+        closeIcon.classList.add("hidden");
+      });
+    });
+  </script> -->
+  <!-- Document Viewer Modal -->
+  <div id="doc-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <!-- Backdrop: dark semi-transparent -->
+    <div id="doc-modal-backdrop"
+      class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity duration-300 opacity-0"></div>
+
+    <!-- Modal Content: smooth scale-up animation -->
+    <div id="doc-modal-container"
+      class="relative bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-4xl h-[85vh] flex flex-col shadow-2xl transition-all duration-300 transform scale-95 opacity-0 overflow-hidden z-10">
+
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <h3 id="doc-modal-title" class="text-lg font-bold text-white">Document Preview</h3>
+          <a id="doc-modal-external" href="#" target="_blank"
+            class="text-xs bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700/50 px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors"
+            title="Open document in a new tab">
+            Open in New Tab <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+        </div>
+        <button id="doc-modal-close"
+          class="text-slate-400 hover:text-white transition-colors text-2xl font-semibold focus:outline-none p-1"
+          aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body: full size responsive view -->
+      <div class="flex-grow p-4 bg-slate-950 flex items-center justify-center relative overflow-hidden">
+        <!-- Iframe for PDFs -->
+        <iframe id="doc-modal-iframe" class="w-full h-full rounded-lg border-0 hidden" src=""
+          title="PDF Preview"></iframe>
+        <!-- Image for JPEGs -->
+        <img id="doc-modal-img" class="max-w-full max-h-full object-contain rounded-lg hidden" src=""
+          alt="Document Preview">
+        <!-- Loading spinner -->
+        <div id="doc-modal-loader" class="absolute inset-0 flex items-center justify-center bg-slate-950/85">
+          <div class="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-emerald-500"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Document Modal -->
+  <div id="documentModal" class="fixed inset-0 hidden z-50 items-center justify-center bg-black/70 backdrop-blur">
+
+    <div class="bg-white rounded-2xl w-[95%] max-w-4xl h-[90vh] flex flex-col overflow-hidden">
+
+      <!-- Header -->
+
+      <div class="flex justify-between items-center border-b px-6 py-4">
+
+        <h2 id="modalTitle" class="text-xl font-bold">
+          Document
+        </h2>
+
+        <button id="closeModal" class="text-3xl text-gray-500 hover:text-red-500">
+          &times;
+        </button>
+
+      </div>
+
+      <!-- Images -->
+
+      <div id="documentContainer" class="flex-1 overflow-y-auto bg-gray-100 p-6 space-y-8">
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    const modal = document.getElementById("documentModal");
+
+    const modalTitle = document.getElementById("modalTitle");
+
+    const container = document.getElementById("documentContainer");
+
+    const closeBtn = document.getElementById("closeModal");
+
+    document.querySelectorAll(".view-doc-btn").forEach(btn => {
+
+      btn.addEventListener("click", function (e) {
+
+        e.preventDefault();
+
+        modalTitle.textContent = this.dataset.docTitle;
+
+        container.innerHTML = "";
+
+        const images = this.dataset.images.split(",");
+
+        images.forEach(src => {
+
+          const img = document.createElement("img");
+
+          img.src = src.trim();
+
+          img.className = "document-image";
+
+          img.draggable = false;
+
+          img.loading = "lazy";
+
+          container.appendChild(img);
+
+        });
+
+        modal.classList.remove("hidden");
+
+        modal.classList.add("flex");
+
+      });
+
+    });
+
+    function closeModal() {
+
+      modal.classList.add("hidden");
+
+      modal.classList.remove("flex");
+
+      container.innerHTML = "";
+
+    }
+
+    closeBtn.onclick = closeModal;
+
+    modal.onclick = function (e) {
+
+      if (e.target === modal) {
+
+        closeModal();
+
+      }
+
+    }
+
+    document.addEventListener("keydown", function (e) {
+
+      if (e.key === "Escape") {
+
+        closeModal();
+
+      }
+
+    });
+  </script>
+
+</body>
+
+</html>
